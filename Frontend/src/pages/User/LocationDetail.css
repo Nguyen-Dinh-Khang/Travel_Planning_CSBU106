@@ -1,0 +1,585 @@
+/* =========================================================
+   PAGE LAYOUT
+========================================================= */
+
+.location-detail-page {
+  width: 100%;
+  min-height: 100vh;
+
+  background: #f3f5f9;
+
+  display: flex;
+  justify-content: center;
+
+  padding: 24px;
+
+  box-sizing: border-box;
+}
+
+.location-detail-container {
+  width: 100%;
+  max-width: 1400px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero-section {
+  position: relative;
+
+  height: 360px;
+
+  border-radius: 24px;
+
+  overflow: hidden;
+
+  background: #ddd;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  padding: 32px;
+
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.75),
+    rgba(0,0,0,0.1)
+  );
+
+  color: white;
+}
+
+.hero-title {
+  font-size: 40px;
+  font-weight: 700;
+
+  margin-bottom: 12px;
+}
+
+.hero-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  font-size: 15px;
+}
+
+.map-link {
+  /* 1. Thiết lập trạng thái ban đầu: Màu đen và không gạch chân */
+  text-decoration: none;
+  color: #000 !important; /* Buộc trình duyệt bỏ màu xanh mặc định */
+  font-size: inherit;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.2s ease; /* Hiệu ứng đổi màu mượt mà */
+}
+
+/* 2. Trạng thái khi di chuột vào (Hover) */
+.map-link:hover {
+  color: #007bff !important; /* Đổi sang màu xanh (Primary Blue) */
+  text-decoration: underline; /* Hiện gạch chân để rõ là liên kết */
+}
+
+/* 3. Đảm bảo sau khi bấm xong quay lại nó vẫn màu đen (không bị màu tím visited) */
+.map-link:visited {
+  color: #000 !important;
+}
+
+/* =========================================================
+   OVERVIEW
+========================================================= */
+
+.overview-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 10px;
+}
+
+.overview-score {
+  font-size: 42px;
+  font-weight: 700;
+
+  color: #222;
+}
+
+.overview-star {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =========================================================
+   STAR PICKER
+========================================================= */
+
+.star-picker {
+  display: flex;
+  gap: 10px;
+
+  margin-bottom: 12px;
+}
+
+.star-picker svg {
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.star-picker svg:hover {
+  transform: scale(1.1);
+}
+
+
+/* =========================================================
+   CONTENT GRID
+========================================================= */
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+
+  gap: 24px;
+
+  min-height: 700px;
+}
+
+
+/* =========================================================
+   LEFT CONTENT
+========================================================= */
+
+.left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.detail-card {
+  background: white;
+
+  border-radius: 20px;
+
+  padding: 24px;
+
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: 700;
+
+  margin-bottom: 20px;
+
+  color: #222;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.description-text {
+  color: #555;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   MENU
+========================================================= */
+
+.menu-scroll {
+  max-height: 450px;
+
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  padding-right: 6px;
+}
+
+.menu-item {
+  padding: 18px;
+
+  border-radius: 16px;
+
+  background: #fafafa;
+
+  border: 1px solid #eee;
+}
+
+.menu-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 8px;
+}
+
+.menu-name {
+  font-weight: 700;
+  color: #222;
+}
+
+.menu-price {
+  font-weight: 700;
+  color: #0f9d58;
+}
+
+.menu-description {
+  color: #666;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   DISCOUNT
+========================================================= */
+
+.discount-scroll {
+  max-height: 280px;
+
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding-right: 6px;
+}
+
+.discount-card {
+  padding: 16px;
+
+  border-radius: 14px;
+
+  background: #fff8e6;
+
+  border: 1px dashed #f2b01e;
+}
+
+.discount-header {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 8px;
+}
+
+.discount-title {
+  font-weight: 700;
+}
+
+.discount-value {
+  font-weight: 700;
+  color: #e67e22;
+}
+
+.discount-description {
+  color: #555;
+
+  margin-bottom: 10px;
+}
+
+.discount-date {
+  font-size: 13px;
+  color: #777;
+}
+
+
+/* =========================================================
+   RIGHT PANEL
+========================================================= */
+
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+/* =========================================================
+   RATING
+========================================================= */
+
+.rating-card {
+  background: white;
+
+  border-radius: 20px;
+
+  padding: 24px;
+
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+
+.rating-value {
+  font-size: 42px;
+  font-weight: 700;
+
+  color: #222;
+
+  margin-bottom: 8px;
+}
+
+.rating-stars {
+  display: flex;
+  gap: 6px;
+
+  margin-bottom: 16px;
+}
+
+.rating-text {
+  color: #666;
+}
+
+
+/* =========================================================
+   COMMENT SECTION
+========================================================= */
+
+.comment-card-wrapper {
+  background: white;
+
+  border-radius: 20px;
+
+  padding: 24px;
+
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+
+  display: flex;
+  flex-direction: column;
+
+  height: fit-content;
+}
+
+.comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  max-height: 420px;
+
+  overflow-y: auto;
+
+  padding-right: 6px;
+
+  margin-bottom: 20px;
+}
+
+.comment-item {
+  padding: 16px;
+
+  border-radius: 16px;
+
+  background: #fafafa;
+
+  border: 1px solid #eee;
+}
+
+.comment-user {
+  font-weight: 700;
+
+  margin-bottom: 8px;
+
+  color: #222;
+}
+
+.comment-content {
+  color: #555;
+
+  line-height: 1.6;
+
+  margin-bottom: 10px;
+}
+
+.comment-date {
+  font-size: 13px;
+  color: #888;
+}
+
+
+/* =========================================================
+   CREATE COMMENT
+========================================================= */
+
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  border-top: 1px solid #eee;
+
+  padding-top: 18px;
+}
+
+.star-picker {
+  display: flex;
+  gap: 8px;
+}
+
+/* TODO:
+.star-picker button
+handleRating()
+*/
+
+.comment-input {
+  width: 100%;
+  min-height: 90px;
+
+  resize: none;
+
+  padding: 14px;
+
+  border-radius: 14px;
+  border: 1px solid #ddd;
+
+  outline: none;
+
+  font-size: 14px;
+
+  box-sizing: border-box;
+}
+
+.comment-input:focus {
+  border-color: #4a90e2;
+}
+
+.comment-submit {
+  align-self: flex-end;
+
+  padding: 12px 20px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #1e88e5;
+  color: white;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.comment-submit:hover {
+  background: #166ec0;
+}
+
+
+/* =========================================================
+   FLOATING BACK BUTTON
+========================================================= */
+
+.floating-back-btn {
+  position: fixed;
+
+  top: 24px;
+  left: 24px;
+
+  z-index: 999;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px 18px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: rgba(255,255,255,0.92);
+
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+
+  cursor: pointer;
+
+  font-weight: 600;
+  color: #222;
+
+  transition: 0.2s ease;
+}
+
+.floating-back-btn:hover {
+  transform: translateY(-2px);
+
+  background: white;
+
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.floating-back-btn:active {
+  transform: scale(0.97);
+}
+
+
+/* =========================================================
+   CUSTOM SCROLLBAR
+========================================================= */
+
+.menu-scroll::-webkit-scrollbar,
+.discount-scroll::-webkit-scrollbar,
+.comment-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.menu-scroll::-webkit-scrollbar-thumb,
+.discount-scroll::-webkit-scrollbar-thumb,
+.comment-list::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.2);
+  border-radius: 999px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 992px) {
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-section {
+    height: 280px;
+  }
+
+  .hero-title {
+    font-size: 30px;
+  }
+
+  .comment-card-wrapper {
+    min-height: auto;
+  }
+
+  .comment-list {
+    max-height: 400px;
+  }
+}
